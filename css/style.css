@@ -1,0 +1,334 @@
+/* ==========================================================================
+       URBAN STYLE TOKENS
+       ========================================================================== */
+:root {
+  --bg-dark: #0a0a0a;
+  --bg-light: #141414;
+  --text-main: #f0f0f0;
+  --text-muted: #888888;
+  --accent: #ccff00; /* Neonowy żółty/zielony - klasyk stylu urban/tech */
+
+  --font-display: "Space Grotesk", sans-serif;
+  --font-body: "Inter", sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  background-color: var(--bg-dark);
+  color: var(--text-main);
+  font-family: var(--font-body);
+  line-height: 1.6;
+  overflow-x: hidden;
+}
+
+/* Subtelny grid w tle dodający surowości */
+.bg-grid {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  background-size: 50px 50px;
+  background-image:
+    linear-gradient(to right, rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+  z-index: -1;
+  pointer-events: none;
+}
+
+/* ==========================================================================
+       NAWIGACJA
+       ========================================================================== */
+nav {
+  position: fixed;
+  top: 0;
+  width: 100%;
+  padding: 24px 40px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  mix-blend-mode: difference; /* Efekt przenikania kolorów */
+  z-index: 100;
+}
+
+.logo {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 24px;
+  letter-spacing: -1px;
+  text-transform: uppercase;
+  color: #fff;
+}
+
+.logo span {
+  color: var(--accent);
+}
+
+/* ==========================================================================
+       HERO SECTION
+       ========================================================================== */
+.hero {
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 0 40px;
+  position: relative;
+}
+
+/* Tło z miejskim zdjęciem */
+.hero-bg {
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 60%;
+  height: 100%;
+  background: url("/img/retouch_2026060612414025.jpg") center/cover;
+  opacity: 0.6;
+  z-index: -1;
+  filter: grayscale(100%) contrast(120%);
+}
+
+.hero-bg::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, var(--bg-dark) 0%, transparent 100%);
+}
+
+.hero-content {
+  max-width: 800px;
+  z-index: 2;
+}
+
+.tagline {
+  font-family: var(--font-display);
+  color: var(--accent);
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  font-size: 14px;
+  margin-bottom: 16px;
+  display: inline-block;
+  border: 1px solid var(--accent);
+  padding: 4px 12px;
+}
+
+h1 {
+  font-family: var(--font-display);
+  font-size: clamp(3rem, 8vw, 6rem); /* Responsywna wielkość */
+  font-weight: 700;
+  line-height: 0.9;
+  text-transform: uppercase;
+  letter-spacing: -2px;
+  margin-bottom: 24px;
+}
+
+.hero p {
+  font-size: 18px;
+  color: var(--text-muted);
+  max-width: 500px;
+  margin-bottom: 40px;
+}
+
+/* Przyciski Brutalistyczne */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  font-family: var(--font-display);
+  font-weight: 700;
+  text-transform: uppercase;
+  text-decoration: none;
+  padding: 16px 32px;
+  font-size: 16px;
+  transition: all 0.2s;
+  cursor: pointer;
+}
+
+.btn-primary {
+  background-color: var(--accent);
+  color: var(--bg-dark);
+  border: 2px solid var(--accent);
+}
+
+.btn-primary:hover {
+  background-color: transparent;
+  color: var(--accent);
+  box-shadow: 4px 4px 0 var(--accent); /* Ostre, miejskie cienie */
+  transform: translate(-4px, -4px);
+}
+
+.btn-outline {
+  background-color: transparent;
+  color: #fff;
+  border: 2px solid #fff;
+}
+
+.btn-outline:hover {
+  background-color: #fff;
+  color: var(--bg-dark);
+}
+
+/* ==========================================================================
+       SEKCJE (USŁUGI / PORTFOLIO)
+       ========================================================================== */
+section {
+  padding: 120px 40px;
+}
+
+.section-title {
+  font-family: var(--font-display);
+  font-size: 3rem;
+  text-transform: uppercase;
+  letter-spacing: -1px;
+  margin-bottom: 60px;
+  border-bottom: 2px solid #333;
+  padding-bottom: 16px;
+}
+
+/* Grid Usług */
+.services {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 2px; /* Tworzy efekt cienkich linii między blokami */
+  background-color: #333;
+  border: 2px solid #333;
+}
+
+.service-box {
+  background-color: var(--bg-dark);
+  padding: 48px 32px;
+  transition: background-color 0.3s;
+}
+
+.service-box:hover {
+  background-color: var(--bg-light);
+}
+
+.service-box .icon {
+  color: var(--accent);
+  font-size: 40px;
+  margin-bottom: 24px;
+}
+
+.service-box h3 {
+  font-family: var(--font-display);
+  font-size: 24px;
+  margin-bottom: 16px;
+  text-transform: uppercase;
+}
+
+.service-box p {
+  color: var(--text-muted);
+}
+
+/* Portfolio (Styl Masonry / Grid) */
+.portfolio-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+  gap: 24px;
+}
+
+.portfolio-item {
+  position: relative;
+  height: 400px;
+  overflow: hidden;
+  background-color: var(--bg-light);
+}
+
+.portfolio-item img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  filter: grayscale(100%);
+  transition:
+    filter 0.4s,
+    transform 0.4s;
+}
+
+.portfolio-item:hover img {
+  filter: grayscale(0%);
+  transform: scale(1.05);
+}
+
+.portfolio-overlay {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  padding: 24px;
+  background: linear-gradient(transparent, rgba(0, 0, 0, 0.9));
+  transform: translateY(100%);
+  transition: transform 0.3s ease;
+}
+
+.portfolio-item:hover .portfolio-overlay {
+  transform: translateY(0);
+}
+
+.portfolio-overlay h4 {
+  font-family: var(--font-display);
+  font-size: 20px;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+
+/* ==========================================================================
+       FOOTER
+       ========================================================================== */
+footer {
+  padding: 60px 40px;
+  border-top: 2px solid #333;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-family: var(--font-display);
+  text-transform: uppercase;
+}
+
+footer a {
+  color: var(--accent);
+  text-decoration: none;
+}
+
+/* ==========================================================================
+       RESPOSYWNOŚĆ
+       ========================================================================== */
+@media (max-width: 768px) {
+  nav {
+    padding: 20px;
+  }
+  .hero {
+    padding: 0 20px;
+  }
+  section {
+    padding: 80px 20px;
+  }
+
+  .hero-bg {
+    width: 100%;
+    opacity: 0.3;
+  }
+  .hero-bg::after {
+    background: linear-gradient(0deg, var(--bg-dark) 0%, transparent 100%);
+  }
+
+  .btn {
+    width: 100%;
+    justify-content: center;
+    margin-bottom: 16px;
+  }
+  footer {
+    flex-direction: column;
+    gap: 24px;
+    text-align: center;
+  }
+}
